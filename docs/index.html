@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190f20">
+  <title>Christmas Chaos · Toy Factory</title>
+  <link rel="preload" as="image" href="./assets/factory-background-new.47708205ce627025.webp">
+  <link rel="stylesheet" href="./assets/game.7e5f642763e33aed.css">
+  <script>window.toyFactoryRelease={started:!1,updating:!1},(()=>{const o="f4f09f4c8f34dd75",e=window.toyFactoryRelease,t=new URL(location.href),r="_toy_release";t.searchParams.get(r)===o&&(t.searchParams.delete(r),history.replaceState(history.state,"",t));let a;e.check=()=>e.started||e.updating?Promise.resolve(e.updating):a||(a=fetch(new URL("release.json",location.href),{cache:"no-store",credentials:"same-origin"}).then(s=>s.ok?s.json():null).then(s=>{const n=s?.version;return e.started||!/^[a-f0-9]{16}$/.test(n)||n===o||t.searchParams.get(r)===n?!1:(t.searchParams.set(r,n),e.updating=!0,location.replace(t),!0)}).catch(()=>!1).finally(()=>{a=null}),a),e.check()})();
+</script>
+  <script type="module" src="./assets/game.f89a368e9b3f2d98.js"></script>
+</head>
+<body>
+  <main class="stage" aria-label="Christmas Chaos Toy Factory">
+    <div class="scene">
+      <img class="backdrop" src="./assets/factory-background-new.47708205ce627025.webp" alt="" draggable="false">
+      <div class="lighting"></div>
+      <canvas class="window-snow" id="window-snow" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="elf" id="elf"><img src="./assets/elf-idle.ff936ee02299c0bb.webp" alt="Christmas elf" draggable="false"></div>
+      <div class="instruction"><img src="./assets/ui-panel-horizontal.929d9705a1b879a3.webp" alt=""><span>Listen and tap the correct toy.</span></div>
+      <div class="progress" id="count" aria-label="Orders packed">0 / 8</div>
+      <button id="play" class="gold-button" type="button">Start</button>
+      <button id="replay" class="replay-button" type="button" aria-label="Replay the order" hidden><img src="./assets/ui-replay-audio.16f5599695d3483f.webp" alt=""></button>
+      <div class="conveyor" aria-hidden="true">
+        <img class="base" src="./assets/conveyor-base-continuous.f19157332ce57d33.webp" alt="">
+        <img class="belt" src="./assets/conveyor-belt-continuous.0550ddfaecd5f63a.webp" alt="">
+        <div class="tread"><div></div></div>
+        <img class="roller first" src="./assets/conveyor-gear.126239299554074f.webp" alt="">
+        <img class="drive" src="./assets/conveyor-gear.126239299554074f.webp" alt="">
+      </div>
+      <div id="toys" class="toys" role="group" aria-label="Toys on the conveyor"></div>
+      <div id="intake" aria-hidden="true"></div>
+      <div class="machine" id="machine" aria-hidden="true">
+        <div class="machine-face">
+          <img class="machine-art" src="./assets/wrapping-machine.4b782b3a57735793.webp" alt="">
+        </div>
+      </div>
+      <div id="transfer" aria-hidden="true"></div>
+      <div class="machine-foreground" aria-hidden="true">
+        <img class="machine-overlay" src="./assets/wrapping-machine.4b782b3a57735793.webp" alt="">
+        <span class="lamp red"></span><span class="lamp yellow"></span><span class="lamp green"></span>
+        <span class="beacon-glow"></span>
+      </div>
+      <div id="sparkles" aria-hidden="true"></div>
+      <div class="finish" id="finish" hidden>
+        <section class="reward" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+          <h2 id="reward-title" tabindex="-1">Well done!</h2>
+          <img class="trophy" src="./assets/ui-trophy.00fc82723fb5abca.webp" alt="Trophy">
+          <div class="stars"><img src="./assets/ui-star-1.3f49614926410eaa.webp" alt=""><img src="./assets/ui-star-2.5c23bf34b19c21fd.webp" alt=""><img src="./assets/ui-star-3.a59b3dfc745eda2a.webp" alt=""></div>
+          <p>8/8 toys packed</p>
+          <button id="again" class="gold-button" type="button">Play again</button>
+        </section>
+      </div>
+      <noscript><p class="noscript">Turn on JavaScript to play Toy Factory.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>
