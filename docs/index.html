@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#190f20">
   <title>Christmas Chaos · Toy Factory</title>
-  <link rel="preload" as="image" href="./assets/factory-background-new.47708205ce627025.webp">
-  <link rel="stylesheet" href="./assets/game.982659934a835f12.css">
-  <script>window.toyFactoryRelease={started:!1,updating:!1},(()=>{const o="f6975dcd66ff6e6b",e=window.toyFactoryRelease,t=new URL(location.href),r="_toy_release";t.searchParams.get(r)===o&&(t.searchParams.delete(r),history.replaceState(history.state,"",t));let a;e.check=()=>e.started||e.updating?Promise.resolve(e.updating):a||(a=fetch(new URL("release.json",location.href),{cache:"no-store",credentials:"same-origin"}).then(s=>s.ok?s.json():null).then(s=>{const n=s?.version;return e.started||!/^[a-f0-9]{16}$/.test(n)||n===o||t.searchParams.get(r)===n?!1:(t.searchParams.set(r,n),e.updating=!0,location.replace(t),!0)}).catch(()=>!1).finally(()=>{a=null}),a),e.check()})();
+  <script>window.toyFactoryRelease={started:!1,updating:!1},(()=>{const c="6fb6dac2e4a7ca09",e=window.toyFactoryRelease,t=new URL(location.href),r="_toy_release";if(t.searchParams.get(r)===c){t.searchParams.delete(r);try{history.replaceState(history.state,"",t)}catch{}}let a;e.check=()=>{if(e.started||e.updating)return Promise.resolve(e.updating);if(a)return a;const o=new AbortController,l=setTimeout(()=>o.abort(),1500),i=new URL("release.json",location.href);return i.searchParams.set("_check",Date.now()),a=fetch(i,{cache:"no-store",credentials:"same-origin",signal:o.signal}).then(n=>n.ok?n.json():null).then(n=>{const s=n?.version;return e.started||!/^[a-f0-9]{16}$/.test(s)||s===c||t.searchParams.get(r)===s?!1:(t.searchParams.set(r,s),e.updating=!0,location.replace(t),!0)}).catch(()=>!1).finally(()=>{clearTimeout(l),a=null}),a},setInterval(()=>{document.hidden||e.check()},3e4),document.addEventListener("visibilitychange",()=>{document.hidden||e.check()}),e.check()})();
 </script>
-  <script type="module" src="./assets/game.2ea4022bf3651f4a.js"></script>
+  <script>(()=>{if(window.toyStartup)return;let o=!1,i=!1,l=!1,c=0,r;function m(){o&&!l&&u()}addEventListener("error",m);const y="./assets/game.0335836e7bc1d194.js",f=!(window.CSS&&CSS.supports&&CSS.supports("aspect-ratio:16/9")&&CSS.supports("width:min(100vw,100vh)"));function a(){if(!f)return;const e=document.querySelector(".stage");if(!e)return;const t=Math.min(document.documentElement.clientWidth||innerWidth,(document.documentElement.clientHeight||innerHeight)*16/9);e.style.width=t+"px",e.style.height=t*9/16+"px";for(const n of document.querySelectorAll(".wheel,.robot-light"))n.style.height=getComputedStyle(n).width}f&&(addEventListener("resize",a),document.addEventListener("DOMContentLoaded",a,{once:!0}));function s(){if(!(o||i)){if(clearTimeout(r),c<3){d();return}u()}}function u(){if(i)return;i=!0,clearTimeout(r);const e=document.createElement("div");e.id="toy-startup-error",e.setAttribute("role","alert"),e.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#190f20;color:#fff6e2;font:20px system-ui,sans-serif;text-align:center";const t=document.createElement("p");t.textContent="The game could not start. Please try again.";const n=document.createElement("button");n.textContent="Retry",n.style.cssText="font:inherit;padding:12px 30px;cursor:pointer",n.onclick=()=>{const p=new URL(location.href);p.searchParams.set("_toy_startup_retry",Date.now().toString(36)),location.replace(p)},e.append(t,n),document.body.append(e)}function d(){if(o||i)return;c++,clearTimeout(r),r=setTimeout(s,15e3);const e=document.createElement("script"),t=new URL(y,location.href);c>1&&t.searchParams.set("_toy_bundle_retry",Date.now().toString(36)+"-"+c),e.type="module",e.src=t.href,e.onerror=s,document.head.append(e)}window.toyStartup={ready(){l=!0,removeEventListener("error",m)},layout:a,fail:u,claim(){return o||i?!1:(o=!0,clearTimeout(r),!0)}},r=setTimeout(s,15e3),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",d,{once:!0}):d()})();
+</script>
+  <link rel="preload" as="image" href="./assets/factory-background-new.47708205ce627025.webp">
+  <link id="toy-style" rel="stylesheet" href="./assets/game.982659934a835f12.css">
 </head>
 <body>
   <main class="stage" aria-label="Christmas Chaos Toy Factory">
@@ -20,7 +21,7 @@
       <div class="elf" id="elf"><img src="./assets/elf-idle.ff936ee02299c0bb.webp" alt="Christmas elf" draggable="false"></div>
       <div class="instruction"><img src="./assets/ui-panel-horizontal.929d9705a1b879a3.webp" alt=""><span>Listen and tap the correct toy.</span></div>
       <div class="progress" id="count" aria-label="Orders packed">0 / 8</div>
-      <button id="play" class="gold-button" type="button">Start</button>
+      <button id="play" class="gold-button" type="button" disabled>Loading…</button>
       <button id="replay" class="replay-button" type="button" aria-label="Replay the order" hidden><img src="./assets/ui-replay-audio.16f5599695d3483f.webp" alt=""></button>
       <div class="conveyor" aria-hidden="true">
         <img class="base" src="./assets/conveyor-base-continuous.f19157332ce57d33.webp" alt="">
@@ -53,6 +54,7 @@
         </section>
       </div>
       <noscript><p class="noscript">Turn on JavaScript to play Toy Factory.</p></noscript>
+      <div id="resource-recovery" class="finish" hidden role="dialog" aria-modal="true" aria-label="Loading recovery"><section class="reward" style="justify-content:center"><p id="resource-status" role="status">Loading…</p><button id="resource-retry" class="gold-button" hidden>Retry</button></section></div>
     </div>
   </main>
 </body>
